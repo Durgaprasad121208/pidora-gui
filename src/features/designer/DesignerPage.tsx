@@ -6,6 +6,7 @@ import { App, Button, ColorPicker, Divider, Dropdown, Input, Segmented, Select, 
 import {
   ArrowLeft,
   Download,
+  Eraser,
   History,
   ImagePlus,
   Maximize2,
@@ -256,6 +257,11 @@ export const DesignerPage: React.FC<{ id: string }> = ({ id }) => {
         />
         <Tag>v{doc.version}</Tag>
         <div className={styles.spacer} />
+        <Tooltip title="Move every value box to free space – off pipes, valves, equipment and names">
+          <Button icon={<Eraser size={16} />} onClick={() => run([{ type: 'tidy_layout' }], 'Clean up layout')}>
+            Clean up
+          </Button>
+        </Tooltip>
         <Tooltip title="Let the AI draw icons for columns, condensers, dryers … from this P&ID">
           <Button icon={<Wand2 size={16} />} onClick={() => setAutoOpen(true)}>
             AI icons from P&amp;ID
