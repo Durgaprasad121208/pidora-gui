@@ -1,5 +1,6 @@
 import React from 'react';
 import { FolderKanban, MonitorPlay, Shapes } from 'lucide-react';
+import { ROUTES } from '@/constants/routes';
 
 export interface MenuItem {
   key: string;
@@ -18,20 +19,21 @@ const icon = (C: React.ComponentType<{ size?: number; strokeWidth?: number }>) =
 export const pidoraMenuSections: MenuSection[] = [
   {
     title: 'WORKSPACE',
-    items: [{ key: '/projects', label: 'Projects', icon: icon(FolderKanban) }],
+    items: [{ key: ROUTES.PROJECTS.LIST, label: 'Projects', icon: icon(FolderKanban) }],
   },
   {
     title: 'LIBRARY & TOOLS',
     items: [
-      { key: '/icons', label: 'Symbols & icons', icon: icon(Shapes) },
-      { key: '/movicon-viewer', label: 'Movicon viewer', icon: icon(MonitorPlay) },
+      { key: ROUTES.TOOLS.ICONS, label: 'Symbols & icons', icon: icon(Shapes) },
+      { key: ROUTES.TOOLS.MOVICON_VIEWER, label: 'Movicon viewer', icon: icon(MonitorPlay) },
     ],
   },
 ];
 
 export const findMenuItemByPath = (path?: string | null): { item?: MenuItem; section?: MenuSection } => {
   if (!path) return {};
-  const p = path.startsWith('/drawings') || path.startsWith('/screens') ? '/projects' : path;
+  const p =
+    path.startsWith(ROUTES.DRAWINGS.BASE) || path.startsWith(ROUTES.SCREENS.BASE) ? ROUTES.PROJECTS.LIST : path;
   for (const section of pidoraMenuSections) {
     const item = section.items.find((i) => p === i.key || p.startsWith(`${i.key}/`));
     if (item) return { item, section };

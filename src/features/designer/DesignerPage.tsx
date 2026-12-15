@@ -4,7 +4,9 @@ import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { useRouter } from 'next/navigation';
 import { App, Button, ColorPicker, Divider, Dropdown, Input, Segmented, Select, Spin, Tag, Tooltip } from 'antd';
 import {
+  Activity,
   ArrowLeft,
+  Cpu,
   Download,
   Eraser,
   History,
@@ -19,9 +21,13 @@ import {
 } from 'lucide-react';
 import { notify } from '@/lib/utils/notification';
 import { api } from '@/lib/api';
-import type { Drawing, Platform, ScreenDoc, ScreenObject, ScreenVersion } from '@/lib/types';
-import AIPanel from './AIPanel';
-import AutoIconsDrawer from './AutoIconsDrawer';
+import { ROUTES } from '@/constants/routes';
+import type { ScreenDoc, ScreenObject, ScreenVersion } from './types';
+import type { Platform } from '@/features/projects/types';
+import type { Drawing } from '@/features/review/types';
+import AIPanel from './components/AIPanel';
+import Simulator from './components/Simulator';
+import AutoIconsDrawer from './components/AutoIconsDrawer';
 import styles from './Designer.module.css';
 
 type Drag = { ids: string[]; sx: number; sy: number; dx: number; dy: number; moved: boolean };
@@ -57,6 +63,7 @@ export const DesignerPage: React.FC<{ id: string }> = ({ id }) => {
   const [flash, setFlash] = useState<string[]>([]);
   const [versions, setVersions] = useState<ScreenVersion[]>([]);
   const [wide, setWide] = useState(false);
+  const [simOn, setSimOn] = useState(false);
   const [wrapEl, setWrapEl] = useState<HTMLDivElement | null>(null);
   const svgRef = useRef<SVGSVGElement>(null);
   const shotRef = useRef<HTMLInputElement>(null);
@@ -72,7 +79,7 @@ export const DesignerPage: React.FC<{ id: string }> = ({ id }) => {
     try {
       const r = await api.screenFromImage(doc.drawing_id, f);
       notify.success(`New screen "${r.name}" built from the screenshot`, { key });
-      router.push(`/screens/${r.id}`);
+      router.push(ROUTES.SCREENS.DESIGNER(r.id));
     } catch (e) {
       notify.error('Could not build a screen from this image', { key, description: (e as Error).message });
     } finally {
@@ -230,7 +237,7 @@ export const DesignerPage: React.FC<{ id: string }> = ({ id }) => {
           <Button
             type="text"
             icon={<ArrowLeft size={18} />}
-            onClick={() => router.push(`/projects/${doc.project_id}`)}
+            onClick={() => router.push(ROUTES.PROJECTS.DETAIL(doc.project_id))}
           />
         </Tooltip>
         <div className={styles.title} title={drawing?.title}>
@@ -240,7 +247,7 @@ export const DesignerPage: React.FC<{ id: string }> = ({ id }) => {
           <Select
             value={id}
             style={{ minWidth: 220 }}
-            onChange={(v) => router.push(`/screens/${v}`)}
+            onChange={(v) => router.push(ROUTES.SCREENS.DESIGNER(v))}
             options={siblings.map((s) => ({ value: s.id, label: s.name }))}
           />
         )}
@@ -257,6 +264,16 @@ export const DesignerPage: React.FC<{ id: string }> = ({ id }) => {
         />
         <Tag>v{doc.version}</Tag>
         <div className={styles.spacer} />
+        <Tooltip title="Run the screen live: operate valves, run loops, interlocks and sequences">
+          <Button type={simOn ? 'primary' : 'default'} danger={simOn} icon={<Activity size={16} />} onClick={() => setSimOn(!simOn)}>
+            {simOn ? 'Stop simulation' : 'Simulate'}
+          </Button>
+        </Tooltip>
+        <Tooltip title="Lists, control loops, interlocks, sequences and PLC code for this drawing">
+          <Button icon={<Cpu size={16} />} onClick={() => router.push(ROUTES.DRAWINGS.ENGINEERING(doc.drawing_id))}>
+            Engineering
+          </Button>
+        </Tooltip>
         <Tooltip title="Move every value box to free space – off pipes, valves, equipment and names">
           <Button icon={<Eraser size={16} />} onClick={() => run([{ type: 'tidy_layout' }], 'Clean up layout')}>
             Clean up
@@ -322,7 +339,7 @@ export const DesignerPage: React.FC<{ id: string }> = ({ id }) => {
                     onOk: async () => {
                       await api.deleteScreen(id);
                       const rest = siblings.filter((s) => s.id !== id);
-                      router.push(rest.length ? `/screens/${rest[0].id}` : `/projects/${doc.project_id}`);
+                      router.push(rest.length ? ROUTES.SCREENS.DESIGNER(rest[0].id) : ROUTES.PROJECTS.DETAIL(doc.project_id));
                     },
                   }),
               },
@@ -362,8 +379,10 @@ export const DesignerPage: React.FC<{ id: string }> = ({ id }) => {
                 onLoad={() => setImgLoading(false)}
                 onError={() => setImgLoading(false)}
               />
+              {simOn && <Simulator drawingId={doc.drawing_id} screenId={id} objects={objects} W={W} H={H} />}
               <svg
                 ref={svgRef}
+                style={simOn ? { display: 'none' } : undefined}
                 className={styles.overlay}
                 viewBox={`0 0 ${W} ${H}`}
                 preserveAspectRatio="none"

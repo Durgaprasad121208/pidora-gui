@@ -5,6 +5,7 @@ import { useRouter } from 'next/navigation';
 import { Dropdown, Empty, Popconfirm, Progress, Spin, Tag, Tooltip } from 'antd';
 import {
   ArrowLeft,
+  Cpu,
   Download,
   FileSpreadsheet,
   FileText,
@@ -19,7 +20,9 @@ import PageHeader from '@/components/ui/page-header/PageHeader';
 import { DarkButton, SubmitButton } from '@/components/ui/app-button/AppButton';
 import { notify } from '@/lib/utils/notification';
 import { api } from '@/lib/api';
-import type { Drawing, Project } from '@/lib/types';
+import { ROUTES } from '@/constants/routes';
+import type { Project } from './types';
+import type { Drawing } from '@/features/review/types';
 import styles from './Projects.module.css';
 
 const STATUS: Record<Drawing['status'], { color: string; label: string }> = {
@@ -131,7 +134,7 @@ export const ProjectPage: React.FC<{ id: string }> = ({ id }) => {
 
   const openScreens = async (d: Drawing) => {
     const list = await api.screens(d.id);
-    if (list.length) router.push(`/screens/${list[0].id}`);
+    if (list.length) router.push(ROUTES.SCREENS.DESIGNER(list[0].id));
     else notify.warning('No screens for this drawing yet');
   };
 
@@ -139,7 +142,7 @@ export const ProjectPage: React.FC<{ id: string }> = ({ id }) => {
     <div>
       <PageHeader
         overline={
-          <a onClick={() => router.push('/projects')} style={{ display: 'inline-flex', gap: 6, alignItems: 'center' }}>
+          <a onClick={() => router.push(ROUTES.PROJECTS.LIST)} style={{ display: 'inline-flex', gap: 6, alignItems: 'center' }}>
             <ArrowLeft size={13} /> PROJECTS
           </a>
         }
@@ -227,9 +230,18 @@ export const ProjectPage: React.FC<{ id: string }> = ({ id }) => {
                   <DarkButton
                     icon={<ScanSearch size={15} />}
                     disabled={d.status !== 'ready'}
-                    onClick={() => router.push(`/drawings/${d.id}`)}
+                    onClick={() => router.push(ROUTES.DRAWINGS.REVIEW(d.id))}
                   >
                     Review
+                  </DarkButton>
+                </Tooltip>
+                <Tooltip title="Tag / I/O / alarm lists, control loops, interlocks, sequences, PLC code">
+                  <DarkButton
+                    icon={<Cpu size={15} />}
+                    disabled={d.status !== 'ready'}
+                    onClick={() => router.push(ROUTES.DRAWINGS.ENGINEERING(d.id))}
+                  >
+                    Engineering
                   </DarkButton>
                 </Tooltip>
                 <SubmitButton

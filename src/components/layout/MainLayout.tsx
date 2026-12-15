@@ -3,6 +3,7 @@
 import React, { useState } from 'react';
 import { usePathname } from 'next/navigation';
 import { Layout } from 'antd';
+import { ROUTES } from '@/constants/routes';
 import { Header } from './header/Header';
 import { Sidebar } from './sidebar/Sidebar';
 import styles from './MainLayout.module.css';
@@ -20,7 +21,7 @@ export const MainLayout: React.FC<MainLayoutProps> = ({ children, defaultCollaps
 
   return (
     <Layout className={styles.mainLayout}>
-      <Sidebar collapsed={collapsed} onCollapse={setCollapsed} activeKey={pathname || '/projects'} />
+      <Sidebar collapsed={collapsed} onCollapse={setCollapsed} activeKey={pathname || ROUTES.PROJECTS.LIST} />
       <Layout className={styles.contentLayout}>
         <Header collapsed={collapsed} onToggleSidebar={() => setCollapsed((c) => !c)} />
         <Content className={styles.mainContent}>{children}</Content>

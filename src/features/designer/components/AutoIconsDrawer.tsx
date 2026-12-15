@@ -5,8 +5,8 @@ import { Alert, Button, Checkbox, Drawer, Empty, Spin, Tag, Tooltip } from 'antd
 import { CheckCircle2, Loader2, RefreshCw, Wand2 } from 'lucide-react';
 import { api, apiUrl } from '@/lib/api';
 import { notify } from '@/lib/utils/notification';
-import type { AutoIconGroup, AutoIcons } from '@/lib/types';
-import styles from './Designer.module.css';
+import type { AutoIconGroup, AutoIcons } from '../types';
+import styles from '../Designer.module.css';
 
 const STATE: Record<AutoIconGroup['state'], { color: string; text: string }> = {
   waiting: { color: 'default', text: 'waiting' },
@@ -106,7 +106,7 @@ export const AutoIconsDrawer: React.FC<Props> = ({ open, drawingId, onClose, onA
           {running ? 'Drawing…' : groups.length ? 'Run again' : 'Draw icons'}
         </Button>
       </div>
-      {st?.status === 'failed' && <Alert type="error" showIcon message={st.error || 'Failed'} style={{ marginBottom: 12 }} />}
+      {st?.status === 'failed' && <Alert type="error" showIcon title={st.error || 'Failed'} style={{ marginBottom: 12 }} />}
       {st === null ? (
         <Spin />
       ) : groups.length === 0 ? (

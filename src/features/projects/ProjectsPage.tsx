@@ -8,7 +8,8 @@ import PageHeader from '@/components/ui/page-header/PageHeader';
 import { SubmitButton } from '@/components/ui/app-button/AppButton';
 import { notify } from '@/lib/utils/notification';
 import { api } from '@/lib/api';
-import type { Platform, Project } from '@/lib/types';
+import { ROUTES } from '@/constants/routes';
+import type { Platform, Project } from './types';
 import styles from './Projects.module.css';
 
 export const ProjectsPage: React.FC = () => {
@@ -34,7 +35,7 @@ export const ProjectsPage: React.FC = () => {
     try {
       const p = await api.createProject(v);
       notify.success(`Project "${p.name}" created`);
-      router.push(`/projects/${p.id}`);
+      router.push(ROUTES.PROJECTS.DETAIL(p.id));
     } catch (e) {
       notify.error('Could not create the project', { description: (e as Error).message });
     } finally {

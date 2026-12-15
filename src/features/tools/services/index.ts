@@ -1,0 +1,1 @@
+export { iconService } from './iconService';

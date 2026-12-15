@@ -6,7 +6,7 @@ import { FolderOpen } from 'lucide-react';
 import PageHeader from '@/components/ui/page-header/PageHeader';
 import { SubmitButton } from '@/components/ui/app-button/AppButton';
 import { notify } from '@/lib/utils/notification';
-import { API_URL } from '@/lib/api';
+import { apiUrl } from '@/lib/api';
 import styles from './Tools.module.css';
 
 /** Open any .movscr (a generated one, or one made by hand in Movicon) and see it as Movicon draws it. */
@@ -25,7 +25,7 @@ export const MoviconViewerPage: React.FC = () => {
     const fd = new FormData();
     fd.append('file', f);
     try {
-      const r = await fetch(`${API_URL}/api/movscr/render`, { method: 'POST', body: fd });
+      const r = await fetch(apiUrl('/api/movscr/render'), { method: 'POST', body: fd });
       if (!r.ok) throw new Error((await r.json()).detail);
       const svg = await r.blob();
       setUrl(URL.createObjectURL(svg));

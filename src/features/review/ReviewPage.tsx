@@ -7,7 +7,8 @@ import { ArrowLeft, LayoutTemplate } from 'lucide-react';
 import PageHeader from '@/components/ui/page-header/PageHeader';
 import { SubmitButton } from '@/components/ui/app-button/AppButton';
 import { api } from '@/lib/api';
-import type { BBox, Drawing, DrawingItems } from '@/lib/types';
+import { ROUTES } from '@/constants/routes';
+import type { BBox, Drawing, DrawingItems } from './types';
 import styles from './Review.module.css';
 
 const COLORS = { equipment: '#16a34a', valve: '#dc2626', instrument: '#f59e0b' };
@@ -38,7 +39,7 @@ export const ReviewPage: React.FC<{ id: string }> = ({ id }) => {
 
   const openScreens = async () => {
     const list = await api.screens(id);
-    if (list.length) router.push(`/screens/${list[Math.min(page - 1, list.length - 1)].id}`);
+    if (list.length) router.push(ROUTES.SCREENS.DESIGNER(list[Math.min(page - 1, list.length - 1)].id));
   };
 
   if (!drawing || !items) return <Spin />;
@@ -55,7 +56,7 @@ export const ReviewPage: React.FC<{ id: string }> = ({ id }) => {
     <div>
       <PageHeader
         overline={
-          <a onClick={() => router.push(`/projects/${drawing.project_id}`)} style={{ display: 'inline-flex', gap: 6, alignItems: 'center' }}>
+          <a onClick={() => router.push(ROUTES.PROJECTS.DETAIL(drawing.project_id))} style={{ display: 'inline-flex', gap: 6, alignItems: 'center' }}>
             <ArrowLeft size={13} /> PROJECT
           </a>
         }

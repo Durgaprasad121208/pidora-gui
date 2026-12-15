@@ -4,6 +4,7 @@ import React from 'react';
 import { useRouter } from 'next/navigation';
 import { Layout, Tooltip } from 'antd';
 import { Workflow } from 'lucide-react';
+import { ROUTES } from '@/constants/routes';
 import { pidoraMenuSections } from '@/lib/data/menuConfig';
 import styles from './Sidebar.module.css';
 
@@ -15,7 +16,7 @@ export interface SidebarProps {
   activeKey?: string;
 }
 
-export const Sidebar: React.FC<SidebarProps> = ({ collapsed = false, onCollapse, activeKey = '/projects' }) => {
+export const Sidebar: React.FC<SidebarProps> = ({ collapsed = false, onCollapse, activeKey = ROUTES.PROJECTS.LIST }) => {
   const router = useRouter();
 
   return (
@@ -44,7 +45,10 @@ export const Sidebar: React.FC<SidebarProps> = ({ collapsed = false, onCollapse,
           <div key={section.title} className={styles.sectionGroup}>
             {!collapsed && <div className={styles.sectionHeader}>{section.title}</div>}
             {section.items.map((item) => {
-              const k = activeKey.startsWith('/drawings') || activeKey.startsWith('/screens') ? '/projects' : activeKey;
+              const k =
+                activeKey.startsWith(ROUTES.DRAWINGS.BASE) || activeKey.startsWith(ROUTES.SCREENS.BASE)
+                  ? ROUTES.PROJECTS.LIST
+                  : activeKey;
               const isActive = k === item.key || k.startsWith(`${item.key}/`);
               const content = (
                 <div

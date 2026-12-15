@@ -6,7 +6,7 @@ import { Paintbrush, Trash2, Upload } from 'lucide-react';
 import PageHeader from '@/components/ui/page-header/PageHeader';
 import { SubmitButton } from '@/components/ui/app-button/AppButton';
 import { notify } from '@/lib/utils/notification';
-import { API_URL, api, apiUrl } from '@/lib/api';
+import { api, apiUrl } from '@/lib/api';
 import styles from './Tools.module.css';
 
 interface MovSym {
@@ -73,7 +73,7 @@ export const IconsPage: React.FC = () => {
     const fd = new FormData();
     fd.append('file', f);
     try {
-      const r = await fetch(`${API_URL}/api/icons/movicon/import`, { method: 'POST', body: fd });
+      const r = await fetch(apiUrl('/api/icons/movicon/import'), { method: 'POST', body: fd });
       const j = await r.json();
       if (!r.ok) throw new Error(j.detail);
       notify.success(`Imported ${j.added.length} symbol(s)`, { description: j.added.join(', ') || 'No new named groups found' });

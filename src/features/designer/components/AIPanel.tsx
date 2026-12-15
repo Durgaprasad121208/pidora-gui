@@ -16,8 +16,11 @@ import {
   X,
 } from 'lucide-react';
 import { api, apiUrl, streamChat } from '@/lib/api';
-import type { ChatMessage, IconOption, Platform, ScreenObject } from '@/lib/types';
-import styles from './Designer.module.css';
+import { ROUTES } from '@/constants/routes';
+import type { ChatMessage, ScreenObject } from '../types';
+import type { Platform } from '@/features/projects/types';
+import type { IconOption } from '@/features/tools/types';
+import styles from '../Designer.module.css';
 
 /** 'Hand valve vertical (MV_V)' -> 'MV_V' when the text names a Movicon symbol. */
 const SYMBOL_RE = /\b((?:XV|CV|MV)_[HV]|PUMP|VESSEL|RECEIVER|COLUMN|HEAT_EXCHANGER|RM|MFT)\b/;
@@ -370,7 +373,7 @@ export const AIPanel: React.FC<Props> = ({ screenId, platform, selected, onChang
                         <Button type="primary" size="small" onClick={() => adopt(m.screen!.screen_id)}>
                           Use on this screen
                         </Button>
-                        <Button size="small" onClick={() => router.push(`/screens/${m.screen!.screen_id}`)}>
+                        <Button size="small" onClick={() => router.push(ROUTES.SCREENS.DESIGNER(m.screen!.screen_id))}>
                           Open as a new screen
                         </Button>
                       </div>

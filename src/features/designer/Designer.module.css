@@ -705,3 +705,34 @@
 .optWait {
   cursor: default;
 }
+
+.simPanel {
+  position: absolute;
+  left: 14px;
+  bottom: 14px;
+  z-index: 5;
+  width: 430px;
+  max-width: calc(100% - 28px);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.96);
+  border: 1px solid var(--border-color);
+  box-shadow: var(--shadow-md);
+  font-size: var(--font-size-sm);
+  color: #1f2937;
+}
+
+.simRow {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.simStep {
+  padding: 4px 8px;
+  border-radius: 6px;
+  background: #eff6ff;
+}

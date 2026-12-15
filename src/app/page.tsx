@@ -1,5 +1,6 @@
 import { redirect } from 'next/navigation';
+import { ROUTES } from '@/constants/routes';
 
 export default function Home() {
-  redirect('/projects');
+  redirect(ROUTES.PROJECTS.LIST);
 }
