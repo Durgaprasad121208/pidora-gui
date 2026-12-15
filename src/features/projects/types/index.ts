@@ -12,6 +12,15 @@ export interface Project {
   screens?: number;
 }
 
+export interface ProjectQuery {
+  page?: number;
+  page_size?: number;
+  search?: string;
+  platform?: Platform | '';
+  sort?: 'updated_at' | 'created_at' | 'name' | 'client';
+  order?: 'asc' | 'desc';
+}
+
 export interface Health {
   ok: boolean;
   mongo: boolean;

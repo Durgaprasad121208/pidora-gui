@@ -1,0 +1,44 @@
+.floatingWrapper {
+  top: 16px !important;
+  right: 16px !important;
+  bottom: 16px !important;
+  height: calc(100vh - 32px) !important;
+  border-radius: var(--radius-xs) !important;
+  overflow: hidden;
+  border: 1px solid var(--border-color);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35) !important;
+}
+
+.floatingContent {
+  background-color: var(--bg-card) !important;
+  border-radius: var(--radius-xs) !important;
+}
+
+.floatingHeader {
+  background-color: var(--bg-card) !important;
+  border-bottom: 1px solid var(--border-color) !important;
+  padding: 16px 20px !important;
+}
+
+.floatingBody {
+  background-color: var(--bg-card) !important;
+  padding: 20px !important;
+}
+
+.floatingFooter {
+  background-color: var(--bg-card) !important;
+  border-top: 1px solid var(--border-color) !important;
+  padding: 12px 20px !important;
+}
+
+@media (max-width: 575px) {
+  .floatingWrapper {
+    top: 0 !important;
+    right: 0 !important;
+    bottom: 0 !important;
+    height: 100vh !important;
+    width: 100vw !important;
+    border-radius: 0 !important;
+    border: none;
+  }
+}

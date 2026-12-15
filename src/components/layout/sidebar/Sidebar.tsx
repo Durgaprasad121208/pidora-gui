@@ -5,6 +5,7 @@ import { useRouter } from 'next/navigation';
 import { Layout, Tooltip } from 'antd';
 import { Workflow } from 'lucide-react';
 import { ROUTES } from '@/constants/routes';
+import { useAuth } from '@/features/auth/AuthProvider';
 import { pidoraMenuSections } from '@/lib/data/menuConfig';
 import styles from './Sidebar.module.css';
 
@@ -18,6 +19,15 @@ export interface SidebarProps {
 
 export const Sidebar: React.FC<SidebarProps> = ({ collapsed = false, onCollapse, activeKey = ROUTES.PROJECTS.LIST }) => {
   const router = useRouter();
+  const { isAdmin } = useAuth();
+
+  const visibleSections = pidoraMenuSections
+    .filter((section) => !section.adminOnly || isAdmin)
+    .map((section) => ({
+      ...section,
+      items: section.items.filter((item) => !item.adminOnly || isAdmin),
+    }))
+    .filter((section) => section.items.length > 0);
 
   return (
     <Sider
@@ -34,14 +44,14 @@ export const Sidebar: React.FC<SidebarProps> = ({ collapsed = false, onCollapse,
         </div>
         {!collapsed && (
           <div className={styles.logoText}>
-            <span className={styles.logoTitle}>PIDORA</span>
-            <span className={styles.logoTagline}>STUDIO · P&amp;ID TO HMI</span>
+            <span className={styles.logoTitle}>PIDORA Studio</span>
+            <span className={styles.logoTagline}>P&amp;ID &rarr; HMI &middot; PLC</span>
           </div>
         )}
       </div>
 
       <div className={styles.navScrollArea}>
-        {pidoraMenuSections.map((section) => (
+        {visibleSections.map((section) => (
           <div key={section.title} className={styles.sectionGroup}>
             {!collapsed && <div className={styles.sectionHeader}>{section.title}</div>}
             {section.items.map((item) => {

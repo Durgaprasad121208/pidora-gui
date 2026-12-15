@@ -14,6 +14,12 @@ export async function request<T>(path: string, init?: RequestInit): Promise<T> {
   } catch {
     throw new Error(`Backend not reachable at ${BACKEND_BASE_URL} – is START_STUDIO.bat running?`);
   }
+  if (res.status === 401 && typeof window !== 'undefined' && !path.startsWith('/api/auth/login')) {
+    // signed out or session expired: back to the login page, then return here
+    if (!window.location.pathname.startsWith('/login')) {
+      window.location.href = `/login?next=${encodeURIComponent(window.location.pathname + window.location.search)}`;
+    }
+  }
   if (!res.ok) {
     let msg = `${res.status} ${res.statusText}`;
     try {

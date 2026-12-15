@@ -187,3 +187,26 @@
   gap: 8px;
   flex: none;
 }
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.search {
+  flex: 1 1 320px;
+  max-width: 460px;
+}
+
+.sort {
+  width: 180px;
+}
+
+.pager {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 18px;
+}

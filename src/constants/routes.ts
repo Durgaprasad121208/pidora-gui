@@ -4,6 +4,14 @@
 export const ROUTES = {
   ROOT: '/',
 
+  AUTH: {
+    LOGIN: '/login',
+  },
+
+  ADMIN: {
+    USERS: '/users',
+  },
+
   PROJECTS: {
     LIST: '/projects',
     DETAIL: (id: string) => `/projects/${id}`,

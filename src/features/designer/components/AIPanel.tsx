@@ -81,11 +81,6 @@ export const AIPanel: React.FC<Props> = ({ screenId, platform, selected, onChang
   const end = useRef<HTMLDivElement>(null);
   const fileRef = useRef<HTMLInputElement>(null);
 
-  const [model, setModel] = useState('');
-  useEffect(() => {
-    api.health().then((h) => setModel(h.model)).catch(() => undefined);
-  }, []);
-
   useEffect(() => {
     setMsgs([]);
     setPicked({});
@@ -279,7 +274,6 @@ export const AIPanel: React.FC<Props> = ({ screenId, platform, selected, onChang
             <Sparkles size={15} />
           </span>
           PIDORA AI designer
-          {model && <span className={styles.modelTag}>{model.replace(/^gpt-/i, 'GPT-').replace(/-(astra|sol|terra|luna)$/i, (_, m: string) => ` ${m[0].toUpperCase()}${m.slice(1)}`)}</span>}
         </div>
         <Popconfirm title="Clear this conversation?" onConfirm={clear}>
           <Tooltip title="Clear the chat">

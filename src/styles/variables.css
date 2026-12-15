@@ -1,38 +1,75 @@
-/**
- * PIDORA Global Design Tokens (same token names as asscentra-gui)
- */
+/* PIDORA Studio – Pistachio light theme
+   Light is the default; add data-theme="dark" on <html> for the dark pair (Graphite lime). */
+
 :root {
-  /* Brand */
-  --color-primary: #68aafe;
-  --color-primary-hover: #85bbfd;
-  --color-primary-active: #458ff6;
-  --color-primary-light: rgba(104, 170, 254, 0.12);
-  --color-primary-dark: #2563eb;
+  /* Sidebar */
+  --sidebar-bg:          #F1F7E6;
+  --sidebar-border:      #DFEBCB;
+  --sidebar-text:        #2F3A1E;
+  --sidebar-muted:       #5E6B4A;
+  --sidebar-active-bg:   #DDEBC5;
+  --sidebar-active-text: #2F4A0B;
 
-  /* Status */
-  --color-info: #0284c7;
-  --color-success: #10b981;
-  --color-warning: #f59e0b;
-  --color-error: #ef4444;
+  /* Page */
+  --bg:          #FCFEF8;
+  --topbar-bg:   #FFFFFF;
+  --border:      #E5EDD8;
+  --text:        #1A240C;
+  --text-muted:  #54604A;
 
-  /* Sidebar (fixed dark) */
-  --sidebar-bg: #191c20;
-  --sidebar-border: #172030;
-  --sidebar-logo-title: #ffffff;
-  --sidebar-logo-subtitle: #64748b;
-  --sidebar-section-title: #869bbb;
-  --sidebar-text: #94a3b8;
-  --sidebar-text-hover: #ffffff;
-  --sidebar-item-hover-bg: rgba(255, 255, 255, 0.05);
-  --sidebar-item-active-bg: rgba(37, 99, 235, 0.16);
-  --sidebar-item-active-border: #3b82f6;
-  --sidebar-icon: #64748b;
-  --sidebar-icon-active: #60a5fa;
+  /* Cards */
+  --card-bg:      #FFFFFF;
+  --card-border:  #E5EDD8;
+  --tile-bg:      #E4F1CF;
+  --tile-text:    #4D7C0F;
 
-  /* Typography */
-  --font-family-base: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
-    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue', sans-serif;
-  --font-family-code: source-code-pro, Menlo, Monaco, Consolas, 'Courier New', monospace;
+  /* Accent (buttons, logo, avatar, active bar) */
+  --accent:       #4D7C0F;
+  --accent-text:  #FFFFFF;
+  --logo-bg:      #4D7C0F;
+  --logo-fg:      #FFFFFF;
+
+  /* Status – "ok" is a bluer emerald so it stays distinct from the olive-green accent */
+  --ok:       #059669;
+  --warning:  #D97706;
+  --alarm:    #DC2626;
+  --info:     #2563EB;
+
+  /* Type */
+  --font-body:    var(--font-inter), "Inter", system-ui, sans-serif;
+  --font-heading: var(--font-space-grotesk), "Space Grotesk", "Inter", sans-serif;
+  --font-mono:    var(--font-jetbrains-mono), "JetBrains Mono", ui-monospace, monospace;
+
+  --radius-xs: 4px;
+  --radius-sm: 8px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-full: 9999px;
+
+  /* Compatibility aliases for existing layout & feature modules */
+  --color-primary: var(--accent);
+  --color-primary-hover: #65A30D;
+  --color-primary-active: #3F6212;
+  --color-primary-light: rgba(77, 124, 15, 0.1);
+  --color-primary-dark: #3F6212;
+
+  --color-info: var(--info);
+  --color-success: var(--ok);
+  --color-warning: var(--warning);
+  --color-error: var(--alarm);
+
+  --sidebar-logo-title: var(--sidebar-active-text);
+  --sidebar-logo-subtitle: var(--sidebar-muted);
+  --sidebar-section-title: var(--sidebar-muted);
+  --sidebar-text-hover: var(--sidebar-active-text);
+  --sidebar-item-hover-bg: rgba(77, 124, 15, 0.06);
+  --sidebar-item-active-bg: var(--sidebar-active-bg);
+  --sidebar-item-active-border: var(--accent);
+  --sidebar-icon: var(--sidebar-muted);
+  --sidebar-icon-active: var(--accent);
+
+  --font-family-base: var(--font-body);
+  --font-family-code: var(--font-mono);
   --font-size-xs: 10px;
   --font-size-sm: 11px;
   --font-size-md: 12px;
@@ -48,78 +85,83 @@
   --line-height-tight: 1.25;
   --line-height-normal: 1.5;
 
-  /* Radii, motion, shadows */
-  --radius-xs: 4px;
-  --radius-sm: 6px;
-  --radius-md: 8px;
-  --radius-lg: 12px;
-  --radius-full: 9999px;
   --transition-fast: 150ms cubic-bezier(0.4, 0, 0.2, 1);
   --transition-normal: 250ms cubic-bezier(0.4, 0, 0.2, 1);
-  --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
-  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1);
-  --shadow-brand: 0 2px 8px rgba(104, 170, 254, 0.25);
+  --shadow-sm: 0 1px 2px 0 rgba(26, 36, 12, 0.05);
+  --shadow-md: 0 4px 6px -1px rgba(26, 36, 12, 0.08), 0 2px 4px -2px rgba(26, 36, 12, 0.06);
+  --shadow-brand: 0 2px 8px rgba(77, 124, 15, 0.22);
 
-  /* Page header */
   --page-header-title-size: 26px;
   --page-header-subtitle-size: 13.5px;
   --page-header-btn-height: 38px;
 
-  /* Icon preview canvas (icons are drawn for light backgrounds) */
   --icon-canvas-bg: #f1f5f9;
 
-  /* Dark theme defaults */
-  --bg-base: #191c20;
-  --bg-container: #191c20;
-  --bg-header: #191c20;
-  --bg-card: #1f2328;
-  --bg-card-hover: #262b31;
-  --bg-elevated: #1f2328;
-  --bg-hover: #22262b;
-  --bg-input: rgba(255, 255, 255, 0.04);
-  --border-color: #2a2f36;
-  --border-color-secondary: #343a42;
-  --text-primary: #f8fafc;
-  --text-heading: #ffffff;
-  --text-secondary: #94a3b8;
-  --text-muted: #64748b;
-  --text-disabled: #475569;
+  --bg-base: var(--bg);
+  --bg-container: var(--card-bg);
+  --bg-header: var(--topbar-bg);
+  --bg-card: var(--card-bg);
+  --bg-card-hover: var(--tile-bg);
+  --bg-elevated: var(--card-bg);
+  --bg-hover: var(--tile-bg);
+  --bg-input: #FFFFFF;
+  --border-color: var(--border);
+  --border-color-secondary: #D4E2BF;
+  --text-primary: var(--text);
+  --text-heading: var(--text);
+  --text-secondary: var(--text-muted);
+  --text-disabled: #8A967A;
 }
 
+/* Dark companion: Graphite lime */
 body.dark-theme,
-[data-theme='dark'] {
-  --bg-base: #191c20;
-  --bg-container: #191c20;
-  --bg-header: #191c20;
-  --bg-card: #1f2328;
-  --bg-card-hover: #262b31;
-  --bg-elevated: #1f2328;
-  --bg-hover: #22262b;
-  --bg-input: rgba(255, 255, 255, 0.04);
-  --border-color: #2a2f36;
-  --border-color-secondary: #343a42;
-  --text-primary: #f8fafc;
-  --text-heading: #ffffff;
-  --text-secondary: #94a3b8;
-  --text-muted: #64748b;
-  --text-disabled: #475569;
-}
+[data-theme="dark"] {
+  --sidebar-bg:          #0E0F11;
+  --sidebar-border:      #22252A;
+  --sidebar-text:        #D4D7DC;
+  --sidebar-muted:       #8D939C;
+  --sidebar-active-bg:   #1E2318;
+  --sidebar-active-text: #FFFFFF;
 
-body.light-theme,
-[data-theme='light'] {
-  --bg-base: #f8fafc;
-  --bg-container: #ffffff;
-  --bg-header: #ffffff;
-  --bg-card: #ffffff;
-  --bg-card-hover: #f1f5f9;
-  --bg-elevated: #ffffff;
-  --bg-hover: #f1f5f9;
-  --bg-input: #ffffff;
-  --border-color: #e2e8f0;
-  --border-color-secondary: #cbd5e1;
-  --text-primary: #0f172a;
-  --text-heading: #0f172a;
-  --text-secondary: #64748b;
-  --text-muted: #94a3b8;
-  --text-disabled: #cbd5e1;
+  --bg:          #15171A;
+  --topbar-bg:   #15171A;
+  --border:      #26292E;
+  --text:        #EEF0F2;
+  --text-muted:  #A1A7B0;
+
+  --card-bg:      #1C1F23;
+  --card-border:  #2E3238;
+  --tile-bg:      #26331A;
+  --tile-text:    #BEF264;
+
+  --accent:       #A3E635;
+  --accent-text:  #1A2E05;
+  --logo-bg:      #A3E635;
+  --logo-fg:      #1A2E05;
+
+  --ok:       #10B981;
+  --warning:  #F59E0B;
+  --alarm:    #EF4444;
+  --info:     #3B82F6;
+
+  --color-primary-hover: #BEF264;
+  --color-primary-active: #84CC16;
+  --color-primary-light: rgba(163, 230, 53, 0.14);
+
+  --sidebar-item-hover-bg: rgba(255, 255, 255, 0.05);
+
+  --bg-base: var(--bg);
+  --bg-container: var(--card-bg);
+  --bg-header: var(--topbar-bg);
+  --bg-card: var(--card-bg);
+  --bg-card-hover: #22252A;
+  --bg-elevated: var(--card-bg);
+  --bg-hover: #22252A;
+  --bg-input: rgba(255, 255, 255, 0.04);
+  --border-color: var(--border);
+  --border-color-secondary: var(--card-border);
+  --text-primary: var(--text);
+  --text-heading: #FFFFFF;
+  --text-secondary: var(--text-muted);
+  --text-disabled: #646B75;
 }

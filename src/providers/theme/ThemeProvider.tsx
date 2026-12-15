@@ -26,7 +26,7 @@ export interface ThemeProviderProps {
   defaultMode?: 'dark' | 'light';
 }
 
-export const ThemeProvider: React.FC<ThemeProviderProps> = ({ children, defaultMode = 'dark' }) => {
+export const ThemeProvider: React.FC<ThemeProviderProps> = ({ children, defaultMode = 'light' }) => {
   const [isDarkMode, setIsDarkMode] = useState<boolean>(defaultMode === 'dark');
 
   useEffect(() => {

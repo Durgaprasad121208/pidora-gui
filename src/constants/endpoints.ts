@@ -1,10 +1,21 @@
 /**
  * Centralized API Endpoints for PIDORA Studio
  */
-export { API_URL } from '@/config/env';
 
 export const API_ENDPOINTS = {
   HEALTH: '/api/health',
+
+  AUTH: {
+    LOGIN: '/api/auth/login',
+    LOGOUT: '/api/auth/logout',
+    ME: '/api/auth/me',
+    CHANGE_PASSWORD: '/api/auth/change-password',
+  },
+
+  USERS: {
+    BASE: '/api/users',
+    BY_ID: (id: string) => `/api/users/${id}`,
+  },
 
   PROJECTS: {
     BASE: '/api/projects',

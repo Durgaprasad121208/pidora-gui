@@ -98,8 +98,11 @@ export async function proxyApiRequest(
       });
     }
   } catch (error: unknown) {
-    const message = error instanceof Error ? error.message : 'Backend not reachable';
-    return NextResponse.json({ detail: message }, { status: 502 });
+    const reason = error instanceof Error ? error.message : String(error);
+    return NextResponse.json(
+      { detail: `Backend not reachable at ${BACKEND_BASE_URL} – is START_STUDIO.bat running? (${reason})` },
+      { status: 502 },
+    );
   }
 }
 

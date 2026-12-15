@@ -11,5 +11,5 @@ const resolveBackendBaseUrl = (): string => {
   return configured.trim().replace(/\/+$/, '');
 };
 
+/** Where the Next.js API routes forward to (server side). The browser never calls this URL directly. */
 export const BACKEND_BASE_URL = resolveBackendBaseUrl();
-export const API_URL = BACKEND_BASE_URL;

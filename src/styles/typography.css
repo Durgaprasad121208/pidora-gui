@@ -1,7 +1,9 @@
 h1, h2, h3, h4 {
+  font-family: var(--font-heading);
   color: var(--text-heading);
   font-weight: var(--font-weight-semibold);
   line-height: var(--line-height-tight);
+  letter-spacing: -0.015em;
 }
 h1 { font-size: var(--font-size-3xl); }
 h2 { font-size: var(--font-size-2xl); }
@@ -10,4 +12,4 @@ h4 { font-size: var(--font-size-lg); }
 
 .text-muted { color: var(--text-muted); }
 .text-secondary { color: var(--text-secondary); }
-.mono { font-family: var(--font-family-code); }
+.mono, code, pre { font-family: var(--font-mono); }

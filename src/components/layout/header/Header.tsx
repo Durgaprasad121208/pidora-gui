@@ -1,12 +1,15 @@
 'use client';
 
-import React, { useEffect, useState } from 'react';
-import { usePathname } from 'next/navigation';
-import { Badge, Button, Tooltip } from 'antd';
-import { Moon, PanelLeftClose, PanelLeftOpen, Sun } from 'lucide-react';
+import React, { useState } from 'react';
+import { usePathname, useRouter } from 'next/navigation';
+import { Avatar, Button, Dropdown, Form, Input, Modal, Tag, Tooltip } from 'antd';
+import { KeyRound, LogOut, Moon, PanelLeftClose, PanelLeftOpen, Sun, Users } from 'lucide-react';
+import { ROUTES } from '@/constants/routes';
+import { PASSWORD_HINT, useAuth } from '@/features/auth/AuthProvider';
+import { authService } from '@/features/auth/services/authService';
+import { notify } from '@/lib/utils/notification';
 import { useTheme } from '@/providers/theme/ThemeProvider';
 import { findMenuItemByPath } from '@/lib/data/menuConfig';
-import { api } from '@/lib/api';
 import styles from './Header.module.css';
 
 export interface HeaderProps {
@@ -18,22 +21,10 @@ export const Header: React.FC<HeaderProps> = ({ collapsed = false, onToggleSideb
   const pathname = usePathname();
   const { isDarkMode, toggleTheme } = useTheme();
   const { item, section } = findMenuItemByPath(pathname);
-  const [backendUp, setBackendUp] = useState<boolean | null>(null);
-
-  useEffect(() => {
-    let alive = true;
-    const check = () =>
-      api
-        .health()
-        .then((h) => alive && setBackendUp(h.mongo))
-        .catch(() => alive && setBackendUp(false));
-    check();
-    const id = setInterval(check, 30000);
-    return () => {
-      alive = false;
-      clearInterval(id);
-    };
-  }, []);
+  const router = useRouter();
+  const { user, isAdmin, logout } = useAuth();
+  const [pwOpen, setPwOpen] = useState(false);
+  const [pwForm] = Form.useForm();
 
   return (
     <header className={styles.header}>
@@ -52,12 +43,6 @@ export const Header: React.FC<HeaderProps> = ({ collapsed = false, onToggleSideb
         </div>
       </div>
       <div className={styles.right}>
-        <Tooltip title={backendUp === null ? 'Checking backend…' : backendUp ? 'Backend connected' : 'Backend or MongoDB not reachable – run START_STUDIO.bat'}>
-          <span className={styles.status}>
-            <Badge status={backendUp === null ? 'processing' : backendUp ? 'success' : 'error'} />
-            <span>Backend</span>
-          </span>
-        </Tooltip>
         <Tooltip title={isDarkMode ? 'Light mode' : 'Dark mode'}>
           <Button
             type="text"
@@ -67,7 +52,71 @@ export const Header: React.FC<HeaderProps> = ({ collapsed = false, onToggleSideb
             aria-label="Toggle theme"
           />
         </Tooltip>
+        {user && (
+          <Dropdown
+            trigger={['click']}
+            menu={{
+              items: [
+                {
+                  key: 'who',
+                  disabled: true,
+                  label: (
+                    <div style={{ lineHeight: 1.4 }}>
+                      <b>{user.name}</b>
+                      <div style={{ fontSize: 12, opacity: 0.7 }}>
+                        {user.username} · <Tag color={user.role === 'admin' ? 'purple' : 'blue'}>{user.role}</Tag>
+                      </div>
+                    </div>
+                  ),
+                },
+                { type: 'divider' },
+                { key: 'pw', icon: <KeyRound size={14} />, label: 'Change password', onClick: () => setPwOpen(true) },
+                ...(isAdmin
+                  ? [{ key: 'users', icon: <Users size={14} />, label: 'Manage users', onClick: () => router.push(ROUTES.ADMIN.USERS) }]
+                  : []),
+                { type: 'divider' },
+                { key: 'out', icon: <LogOut size={14} />, label: 'Log out', danger: true, onClick: () => logout() },
+              ],
+            }}
+          >
+            <Button type="text" className={styles.iconBtn} aria-label="Account">
+              <Avatar size={26} style={{ background: 'linear-gradient(135deg, #7c3aed, #2563eb)' }}>
+                {user.name.slice(0, 1).toUpperCase()}
+              </Avatar>
+            </Button>
+          </Dropdown>
+        )}
       </div>
+      <Modal
+        open={pwOpen}
+        title="Change password"
+        okText="Change"
+        onCancel={() => setPwOpen(false)}
+        onOk={() => pwForm.submit()}
+        destroyOnHidden
+      >
+        <Form
+          form={pwForm}
+          layout="vertical"
+          onFinish={async (v) => {
+            try {
+              await authService.changePassword(v.current, v.next);
+              await authService.login(user!.username, v.next); // keep this session; other sessions are signed out
+              notify.success('Password changed – other sessions were signed out');
+              setPwOpen(false);
+            } catch (e) {
+              notify.error('Could not change the password', { description: (e as Error).message });
+            }
+          }}
+        >
+          <Form.Item name="current" label="Current password" rules={[{ required: true }]}>
+            <Input.Password autoComplete="current-password" />
+          </Form.Item>
+          <Form.Item name="next" label="New password" extra={PASSWORD_HINT} rules={[{ required: true, min: 10, message: 'At least 10 characters' }]}>
+            <Input.Password autoComplete="new-password" />
+          </Form.Item>
+        </Form>
+      </Modal>
     </header>
   );
 };

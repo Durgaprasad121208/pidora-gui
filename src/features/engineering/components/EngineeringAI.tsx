@@ -2,7 +2,8 @@
 
 /** AI assistant of the Engineering page: plain-language changes to the logic; the code is regenerated from it. */
 import React, { useEffect, useRef, useState } from 'react';
-import { Alert, Button, Drawer, Input, Tag } from 'antd';
+import { Alert, Button, Input, Tag } from 'antd';
+import { FloatingDrawer } from '@/components/ui';
 import { CheckCircle2, CornerDownLeft, Sparkles } from 'lucide-react';
 import { api } from '@/lib/api';
 import styles from '../Engineering.module.css';
@@ -59,7 +60,7 @@ export const EngineeringAI: React.FC<{ open: boolean; drawingId: string; onClose
   };
 
   return (
-    <Drawer
+    <FloatingDrawer
       open={open}
       onClose={onClose}
       size={460}
@@ -119,7 +120,7 @@ export const EngineeringAI: React.FC<{ open: boolean; drawingId: string; onClose
           <Button type="primary" icon={<CornerDownLeft size={15} />} loading={busy} onClick={() => send(text)} />
         </div>
       </div>
-    </Drawer>
+    </FloatingDrawer>
   );
 };
 

@@ -1,7 +1,8 @@
 'use client';
 
 import React, { useCallback, useEffect, useState } from 'react';
-import { Alert, Button, Checkbox, Drawer, Empty, Spin, Tag, Tooltip } from 'antd';
+import { Alert, Button, Checkbox, Empty, Spin, Tag, Tooltip } from 'antd';
+import { FloatingDrawer } from '@/components/ui';
 import { CheckCircle2, Loader2, RefreshCw, Wand2 } from 'lucide-react';
 import { api, apiUrl } from '@/lib/api';
 import { notify } from '@/lib/utils/notification';
@@ -75,7 +76,7 @@ export const AutoIconsDrawer: React.FC<Props> = ({ open, drawingId, onClose, onA
   const groups = st?.groups ?? [];
 
   return (
-    <Drawer
+    <FloatingDrawer
       open={open}
       onClose={onClose}
       size={640}
@@ -168,7 +169,7 @@ export const AutoIconsDrawer: React.FC<Props> = ({ open, drawingId, onClose, onA
           </div>
         ))
       )}
-    </Drawer>
+    </FloatingDrawer>
   );
 };
 
