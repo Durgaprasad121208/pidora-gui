@@ -1,0 +1,42 @@
+.pageHeader {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  width: 100%;
+  margin-bottom: 20px;
+}
+
+.overline {
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.mainRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.pageTitle {
+  font-size: var(--page-header-title-size);
+  font-weight: var(--font-weight-bold);
+  color: var(--text-heading);
+  letter-spacing: -0.02em;
+}
+
+.pageSubtitle {
+  font-size: var(--page-header-subtitle-size);
+  color: var(--text-secondary);
+  max-width: 860px;
+}
+
+.actionsGroup {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}

@@ -1,0 +1,10 @@
+# dependencies / build
+node_modules/
+.next/
+out/
+*.tsbuildinfo
+next-env.d.ts
+
+# local settings
+.env.local
+.env*.local

@@ -1,0 +1,28 @@
+.submitBtn {
+  height: var(--page-header-btn-height, 38px) !important;
+  padding: 0 18px !important;
+  font-weight: var(--font-weight-medium) !important;
+  box-shadow: var(--shadow-brand) !important;
+}
+
+.cancelBtn {
+  height: var(--page-header-btn-height, 38px) !important;
+  padding: 0 16px !important;
+  background: transparent !important;
+  border-color: var(--border-color-secondary) !important;
+  color: var(--text-secondary) !important;
+}
+
+.darkBtn {
+  height: var(--page-header-btn-height, 38px) !important;
+  padding: 0 16px !important;
+  background: var(--bg-card) !important;
+  border-color: var(--border-color-secondary) !important;
+  color: var(--text-primary) !important;
+}
+
+.darkBtn:hover,
+.cancelBtn:hover {
+  border-color: var(--color-primary) !important;
+  color: var(--color-primary) !important;
+}
