@@ -43,6 +43,7 @@ import { api } from '@/lib/api';
 import type { Device, Engineering, Interlock, Loop, Sequence, SeqTransition } from './types';
 import EngineeringAI from './components/EngineeringAI';
 import LadderView from './components/LadderView';
+import { FEATURES } from '@/config/features';
 import styles from './Engineering.module.css';
 
 const KIND_LABEL: Record<string, string> = {
@@ -528,7 +529,7 @@ export const EngineeringPage: React.FC<{ id: string }> = ({ id }) => {
 
   const sequencesTab = (
     <>
-      {cpSummary}
+      {FEATURES.PLC_LOGIC && cpSummary}
       {logic.sequences.length === 0 ? (
         <Empty description="No sequences yet" />
       ) : (
@@ -656,24 +657,28 @@ export const EngineeringPage: React.FC<{ id: string }> = ({ id }) => {
           </a>
         }
         title={`Engineering – ${eng.model.title}`}
-        subtitle="Upload the control philosophy – PIDORA turns it into interlocks, sequences and the PLC logic (SCL, ST and ladder for Siemens TIA)."
+        subtitle={FEATURES.PLC_LOGIC ? "Upload the control philosophy – PIDORA turns it into interlocks, sequences and the PLC logic (SCL, ST and ladder for Siemens TIA)." : "Devices, I/O list, alarms, control loops, interlocks and sequences of this P&ID."}
         actions={
           <Space wrap>
             <Button icon={<FileSpreadsheet size={15} />} href={api.listsUrl(id)}>
               Lists (Excel)
             </Button>
-            {uploadButton(!hasCp)}
+            {FEATURES.PLC_LOGIC && uploadButton(!hasCp)}
             <Button icon={<ListChecks size={15} />} href={api.reportUrl(id)} target="_blank">
               Validation report
             </Button>
+            {FEATURES.PLC_LOGIC && (
             <Tooltip title={hasCp ? 'Ladder (LAD) program for TIA Portal V19 – import with the Version Control Interface, no Openness needed. Also SCL, PLCopen ST and lists.' : 'Upload the control philosophy first'}>
               <Button type="primary" icon={<Download size={15} />} href={hasCp ? api.plcUrl(id) : undefined} disabled={!hasCp}>
                 PLC package (TIA)
               </Button>
             </Tooltip>
+            )}
           </Space>
         }
       />
+      {FEATURES.PLC_LOGIC && (
+      <>
       <FloatButton
         className={styles.aiFab}
         type="primary"
@@ -691,6 +696,8 @@ export const EngineeringPage: React.FC<{ id: string }> = ({ id }) => {
           setVersion(String(Date.now()));
         }}
       />
+      </>
+      )}
       <Tabs
         activeKey={tab}
         onChange={setTab}
@@ -709,12 +716,15 @@ export const EngineeringPage: React.FC<{ id: string }> = ({ id }) => {
             label: <span className={styles.tab}><Workflow size={14} /> Sequences ({logic.sequences.filter((s) => s.approved).length}/{logic.sequences.length})</span>,
             children: sequencesTab,
           },
+          // PLC logic (ladder, SCL / ST) - switched off, see config/features.ts
+          ...(FEATURES.PLC_LOGIC ? [
           {
             key: 'ladder',
             label: <span className={styles.tab}><Workflow size={14} /> Ladder (LAD)</span>,
             children: hasCp ? <LadderView drawingId={id} version={version + JSON.stringify(logic).length} /> : needCp,
           },
           { key: 'code', label: <span className={styles.tab}><FileCode2 size={14} /> SCL / ST code</span>, children: codeTab },
+          ] : []),
         ]}
       />
     </div>

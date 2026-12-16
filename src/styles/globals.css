@@ -38,3 +38,71 @@ a {
 ::-webkit-scrollbar { width: 5px; height: 5px; }
 ::-webkit-scrollbar-track { background: transparent; }
 ::-webkit-scrollbar-thumb { background: var(--border-color-secondary); border-radius: 4px; }
+
+/* Theme-based Toast & Notification Overrides */
+.ant-message .ant-message-notice-wrapper {
+  text-align: right;
+}
+
+.ant-message .ant-message-notice-content {
+  background-color: var(--bg-card) !important;
+  color: var(--text-heading) !important;
+  border: 1px solid var(--border-color) !important;
+  border-radius: var(--radius-sm) !important;
+  box-shadow: var(--shadow-md) !important;
+  padding: 8px 14px !important;
+  font-size: var(--font-size-md) !important;
+  font-weight: var(--font-weight-medium) !important;
+}
+
+.ant-message .toast-success .ant-message-notice-content {
+  border-left: 3px solid var(--color-success) !important;
+}
+
+.ant-message .toast-error .ant-message-notice-content {
+  border-left: 3px solid var(--color-error) !important;
+}
+
+.ant-message .toast-warning .ant-message-notice-content {
+  border-left: 3px solid var(--color-warning) !important;
+}
+
+.ant-message .toast-info .ant-message-notice-content {
+  border-left: 3px solid var(--color-primary) !important;
+}
+
+.ant-notification .ant-notification-notice {
+  background-color: var(--bg-card) !important;
+  color: var(--text-primary) !important;
+  border: 1px solid var(--border-color) !important;
+  border-radius: var(--radius-sm) !important;
+  box-shadow: var(--shadow-md) !important;
+}
+
+.ant-notification .ant-notification-notice.toast-success {
+  border-left: 3px solid var(--color-success) !important;
+}
+
+.ant-notification .ant-notification-notice.toast-error {
+  border-left: 3px solid var(--color-error) !important;
+}
+
+.ant-notification .ant-notification-notice.toast-warning {
+  border-left: 3px solid var(--color-warning) !important;
+}
+
+.ant-notification .ant-notification-notice.toast-info {
+  border-left: 3px solid var(--color-primary) !important;
+}
+
+.ant-notification .ant-notification-notice-title,
+.ant-notification .ant-notification-notice-message {
+  color: var(--text-heading) !important;
+  font-weight: var(--font-weight-semibold) !important;
+  font-size: var(--font-size-md) !important;
+}
+
+.ant-notification .ant-notification-notice-description {
+  color: var(--text-secondary) !important;
+  font-size: var(--font-size-sm) !important;
+}
